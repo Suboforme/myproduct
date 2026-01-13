@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>积分商城 - 产品原型图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* 顶部状态栏 */
+        .status-bar {
+            background: #fff;
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* 头部区域 */
+        .header {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 16px;
+            color: #000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .header-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .points-policy {
+            color: #0066cc;
+            text-decoration: underline;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* 我的优惠券入口 */
+        .my-coupons {
+            background: #fff;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .my-coupons-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .coupon-icon {
+            width: 24px;
+            height: 24px;
+            background: #ff4444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 12px;
+        }
+
+        /* 筛选区域 */
+        .filter-section {
+            background: #fff;
+            padding: 12px 16px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .filter-tab {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .filter-tab.active {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .filter-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 16px;
+            right: 16px;
+            height: 2px;
+            background: #FFD700;
+        }
+
+        .filter-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 6px 12px;
+            border: 1px solid #ddd;
+            border-radius: 16px;
+            background: #fff;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background: #FFD700;
+            border-color: #FFD700;
+            color: #000;
+        }
+
+        /* 商品网格 */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 16px;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .product-card.sold-out {
+            opacity: 0.6;
+            order: 999;
+        }
+
+        .product-card.sold-out::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .product-badges {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge.limited {
+            background: #ff4444;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .badge.new-user {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: #fff;
+        }
+
+        .countdown {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            z-index: 2;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 150px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            position: relative;
+        }
+
+        .product-image.sold-out-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 8px;
+        }
+
+        .current-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ff4444;
+        }
+
+        .original-price {
+            font-size: 12px;
+            color: #999;
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        .points-cost {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .coin-icon {
+            width: 16px;
+            height: 16px;
+            background: #FFD700;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .stock-info {
+            font-size: 11px;
+            color: #ff4444;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .progress-bar-container {
+            margin-top: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4444, #ff6b6b);
+            transition: width 0.3s;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '⚡';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: sparkle 1s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+            50% { opacity: 0.7; transform: translateY(-50%) scale(1.2); }
+        }
+
+        .progress-text {
+            font-size: 10px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        /* 积分不足提示 */
+        .no-points-tip {
+            background: #fff;
+            margin: 16px;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .no-points-tip h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .no-points-tip p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        .earn-points-btn {
+            background: #FFD700;
+            color: #000;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* 季节限定横栏 */
+        .seasonal-bar {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .seasonal-bar:hover {
+            transform: translateY(-2px);
+        }
+
+        .seasonal-bar-image {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .seasonal-bar-image::before {
+            content: '🎄';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 48px;
+            opacity: 0.3;
+        }
+
+        .seasonal-bar-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .seasonal-bar-content h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .seasonal-bar-content p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* 底部导航 */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .nav-item.active {
+            color: #FFD700;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            background: currentColor;
+            border-radius: 4px;
+        }
+
+        /* 限购规则浮层 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            max-width: 80%;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+
+        .modal-content h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .modal-content p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .modal-close {
+            margin-top: 16px;
+            padding: 8px 16px;
+            background: #FFD700;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- 状态栏 -->
+    <div class="status-bar">
+        <div>10:32</div>
+        <div>📶 📶 📶 📶 📶 61%</div>
+    </div>
+
+    <!-- 头部 -->
+    <div class="header">
+        <div class="header-top">
+            <div class="header-title">Redeem Reward Points</div>
+            <div class="points-policy">Points Policy</div>
+        </div>
+    </div>
+
+    <!-- 我的优惠券 -->
+    <div class="my-coupons">
+        <div class="my-coupons-left">
+            <div class="coupon-icon">%</div>
+            <span>My Coupons</span>
+        </div>
+        <div>→</div>
+    </div>
+
+    <!-- 筛选区域 -->
+    <div class="filter-section">
+        <div class="filter-tabs">
+            <button class="filter-tab" onclick="switchTab('coupons')">Coupons</button>
+            <button class="filter-tab active" onclick="switchTab('deals')">Hot Deals</button>
+        </div>
+        <div class="filter-options">
+            <button class="filter-btn" onclick="toggleFilter(this, 'all')">全部</button>
+            <button class="filter-btn active" onclick="toggleFilter(this, 'affordable')">我能兑换的</button>
+            <button class="filter-btn" onclick="toggleFilter(this, 'range-0-1000')">0-1000积分</button>
+            <button class="filter-btn" onclick="toggleFilter(this, 'range-1000-5000')">1000-5000积分</button>
+            <button class="filter-btn" onclick="toggleFilter(this, 'range-5000+')">5000+积分</button>
+        </div>
+    </div>
+
+    <!-- 商品网格 -->
+    <div class="products-grid" id="productsGrid">
+        <!-- 季节限定横栏 -->
+        <div class="seasonal-bar" onclick="alert('跳转到季节限定商品列表')">
+            <div class="seasonal-bar-image">
+                <div class="seasonal-bar-content">
+                    <h3>🎄 圣诞限定商品</h3>
+                    <p>精选节日好物，限时兑换中</p>
+                </div>
+            </div>
+        </div>
+        <!-- 商品卡片1 - 正常商品 -->
+        <div class="product-card">
+            <div class="product-badges">
+                <div class="badge new-user">新人专享</div>
+            </div>
+            <div class="countdown" id="countdown1">Ends in 02:15:30</div>
+            <div class="product-image">
+                <div>商品图片</div>
+            </div>
+            <div class="product-info">
+                <div class="product-title">60-Pint Dehumidifier for Home</div>
+                <div class="product-price">
+                    <span class="current-price">$60.00</span>
+                    <span class="original-price">$109.00</span>
+                </div>
+                <div class="points-cost">
+                    <span class="coin-icon"></span>
+                    <span>200 积分</span>
+                </div>
+                <div class="stock-info">Only 15 left</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 65%"></div>
+                    </div>
+                    <div class="progress-text">65% Left</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商品卡片2 - 限购商品 -->
+        <div class="product-card">
+            <div class="product-badges">
+                <div class="badge limited" onclick="showLimitModal()">
+                    限购
+                </div>
+            </div>
+            <div class="product-image">
+                <div>商品图片</div>
+            </div>
+            <div class="product-info">
+                <div class="product-title">Patented 70 Inch Dining Table Set</div>
+                <div class="product-price">
+                    <span class="current-price">$88.00</span>
+                    <span class="original-price">$339.00</span>
+                </div>
+                <div class="points-cost">
+                    <span class="coin-icon"></span>
+                    <span>200 积分</span>
+                </div>
+                <div class="stock-info">Only 8 left</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 40%"></div>
+                    </div>
+                    <div class="progress-text">40% Left</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商品卡片3 - 限时兑换 -->
+        <div class="product-card">
+            <div class="countdown" id="countdown2">Ends in 05:42:18</div>
+            <div class="product-image">
+                <div>商品图片</div>
+            </div>
+            <div class="product-info">
+                <div class="product-title">2-Tier Retro End Table</div>
+                <div class="product-price">
+                    <span class="current-price">$45.00</span>
+                    <span class="original-price">$89.00</span>
+                </div>
+                <div class="points-cost">
+                    <span class="coin-icon"></span>
+                    <span>150 积分</span>
+                </div>
+                <div class="stock-info">Only 3 left</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 15%"></div>
+                    </div>
+                    <div class="progress-text">15% Left</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商品卡片4 - 售罄商品（置底） -->
+        <div class="product-card sold-out">
+            <div class="product-image">
+                <div>商品图片</div>
+                <div class="product-image sold-out-overlay">Out of Stock</div>
+            </div>
+            <div class="product-info">
+                <div class="product-title">Premium Product (Sold Out)</div>
+                <div class="product-price">
+                    <span class="current-price">$99.00</span>
+                    <span class="original-price">$199.00</span>
+                </div>
+                <div class="points-cost">
+                    <span class="coin-icon"></span>
+                    <span>300 积分</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-text">0% Left - 已售罄</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 积分不足提示 -->
+    <div class="no-points-tip" id="noPointsTip" style="display: none;">
+        <h3>积分不足</h3>
+        <p>您当前的积分不足以兑换任何商品</p>
+        <button class="earn-points-btn" onclick="alert('跳转到赚积分任务页')">前往赚积分</button>
+    </div>
+
+    <!-- 限购规则浮层 -->
+    <div class="modal" id="limitModal" onclick="closeLimitModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3>限购规则</h3>
+            <p>• 每人限兑1次</p>
+            <p>• 限购商品不可重复兑换</p>
+            <p>• 兑换后立即生效，不可退款</p>
+            <button class="modal-close" onclick="closeLimitModal()">我知道了</button>
+        </div>
+    </div>
+
+    <!-- 底部导航 -->
+    <div class="bottom-nav">
+        <div class="nav-item">
+            <div class="nav-icon"></div>
+            <span>Home</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"></div>
+            <span>Shop</span>
+        </div>
+        <div class="nav-item active">
+            <div class="nav-icon"></div>
+            <span>Redeem</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"></div>
+            <span>Cart</span>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon"></div>
+            <span>User</span>
+        </div>
+    </div>
+
+    <script>
+        // 切换标签
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.filter-tab');
+            tabs.forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // 切换筛选
+        function toggleFilter(btn, filter) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // 根据筛选条件显示/隐藏商品
+            const products = document.querySelectorAll('.product-card');
+            const seasonalBar = document.querySelector('.seasonal-bar');
+            const noPointsTip = document.getElementById('noPointsTip');
+            let hasAffordableProducts = false;
+
+            // 季节限定横栏始终显示
+            if (seasonalBar) {
+                seasonalBar.style.display = 'block';
+            }
+
+            products.forEach(product => {
+                if (filter === 'all') {
+                    product.style.display = 'block';
+                    hasAffordableProducts = true;
+                } else if (filter === 'affordable') {
+                    // 模拟：根据用户积分显示可兑换商品
+                    const pointsText = product.querySelector('.points-cost span:last-child').textContent;
+                    const points = parseInt(pointsText);
+                    if (points <= 500) { // 假设用户有500积分
+                        product.style.display = 'block';
+                        hasAffordableProducts = true;
+                    } else {
+                        product.style.display = 'none';
+                    }
+                } else if (filter.startsWith('range-')) {
+                    const range = filter.split('-');
+                    const min = range[1] === '+' ? 5000 : parseInt(range[1]);
+                    const max = range[2] ? parseInt(range[2]) : Infinity;
+                    const pointsText = product.querySelector('.points-cost span:last-child').textContent;
+                    const points = parseInt(pointsText);
+                    if (points >= min && points <= max) {
+                        product.style.display = 'block';
+                        hasAffordableProducts = true;
+                    } else {
+                        product.style.display = 'none';
+                    }
+                }
+            });
+
+            // 显示/隐藏积分不足提示
+            if (filter === 'affordable' && !hasAffordableProducts) {
+                noPointsTip.style.display = 'block';
+            } else {
+                noPointsTip.style.display = 'none';
+            }
+
+            // 重新排序：售罄商品置底，季节限定横栏保持在第一个位置
+            const grid = document.getElementById('productsGrid');
+            const sortedProducts = Array.from(products).sort((a, b) => {
+                const aSoldOut = a.classList.contains('sold-out');
+                const bSoldOut = b.classList.contains('sold-out');
+                if (aSoldOut && !bSoldOut) return 1;
+                if (!aSoldOut && bSoldOut) return -1;
+                return 0;
+            });
+            
+            // 确保季节限定横栏在第一个位置
+            if (seasonalBar && grid.firstChild !== seasonalBar) {
+                grid.insertBefore(seasonalBar, grid.firstChild);
+            }
+            
+            sortedProducts.forEach(product => grid.appendChild(product));
+        }
+
+        // 显示限购规则浮层
+        function showLimitModal() {
+            document.getElementById('limitModal').classList.add('active');
+        }
+
+        // 关闭限购规则浮层
+        function closeLimitModal(event) {
+            if (!event || event.target.id === 'limitModal' || event.target.classList.contains('modal-close')) {
+                document.getElementById('limitModal').classList.remove('active');
+            }
+        }
+
+        // 倒计时功能
+        function updateCountdown() {
+            const countdowns = document.querySelectorAll('.countdown');
+            countdowns.forEach(countdown => {
+                const text = countdown.textContent;
+                if (text.includes('Ends in')) {
+                    const timeMatch = text.match(/(\d{2}):(\d{2}):(\d{2})/);
+                    if (timeMatch) {
+                        let hours = parseInt(timeMatch[1]);
+                        let minutes = parseInt(timeMatch[2]);
+                        let seconds = parseInt(timeMatch[3]);
+                        
+                        seconds--;
+                        if (seconds < 0) {
+                            seconds = 59;
+                            minutes--;
+                            if (minutes < 0) {
+                                minutes = 59;
+                                hours--;
+                                if (hours < 0) {
+                                    // 倒计时结束，切换为售罄状态
+                                    const card = countdown.closest('.product-card');
+                                    card.classList.add('sold-out');
+                                    countdown.textContent = '已结束';
+                                    return;
+                                }
+                            }
+                        }
+                        
+                        countdown.textContent = `Ends in ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                    }
+                }
+            });
+        }
+
+        // 每秒更新倒计时
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
