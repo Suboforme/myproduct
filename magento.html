@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>积分商城后台配置页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .btn-orange {
+            background: #f39c12;
+            color: #fff;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 2000px;
+        }
+
+        thead {
+            background: #ecf0f1;
+        }
+
+        th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #bdc3c7;
+            white-space: nowrap;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 13px;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .sort-buttons {
+            display: flex;
+            gap: 4px;
+        }
+
+        .sort-btn {
+            width: 24px;
+            height: 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .sort-btn-up {
+            background: #f39c12;
+            color: #fff;
+        }
+
+        .sort-btn-down {
+            background: #3498db;
+            color: #fff;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .points-price-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .points-price-group input {
+            flex: 1;
+        }
+
+        .points-price-group span {
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #27ae60;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .tag {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .tag-new-user {
+            background: #ff6b6b;
+            color: #fff;
+        }
+
+        .tag-limited {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .tag-time-limited {
+            background: #9b59b6;
+            color: #fff;
+        }
+
+        .tag-limited-stock {
+            background: #f39c12;
+            color: #fff;
+        }
+
+        .stock-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stock-quantity {
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .stock-stats {
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+
+        .time-limited-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .time-input {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .time-input input {
+            flex: 1;
+            font-size: 11px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 11px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .status-enabled {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+
+        .status-disabled {
+            background: #fadbd8;
+            color: #e74c3c;
+        }
+
+        .status-out-of-stock {
+            background: #ebedef;
+            color: #7f8c8d;
+        }
+
+        .purchase-limit-select {
+            min-width: 120px;
+        }
+
+        .available-numbers-input {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .available-numbers-input input {
+            width: 100%;
+        }
+
+        .available-numbers-stats {
+            font-size: 11px;
+            color: #7f8c8d;
+        }
+
+        .rules-cell {
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .rules-cell:hover {
+            background: #f0f0f0;
+        }
+
+        .rules-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 12px;
+        }
+
+        .rules-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .rules-item-label {
+            color: #7f8c8d;
+            min-width: 80px;
+        }
+
+        .rules-item-value {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .status-readonly {
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 24px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 60px;">排序</th>
+                        <th style="width: 80px;">Item ID</th>
+                        <th style="width: 150px;">SKU</th>
+                        <th style="width: 120px;">Parent SKU</th>
+                        <th style="width: 80px;">Type</th>
+                        <th style="width: 100px;">Special Price</th>
+                        <th style="width: 100px;">Status</th>
+                        <th style="width: 120px;">Customer Group</th>
+                        <th style="width: 180px;">Point + Price Needed</th>
+                        <th style="width: 250px;">Rules</th>
+                        <th style="width: 120px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- 示例数据行 1 -->
+                    <tr>
+                        <td>
+                            <div class="sort-buttons">
+                                <button class="sort-btn sort-btn-up" title="上移">↑</button>
+                                <button class="sort-btn sort-btn-down" title="下移">↓</button>
+                            </div>
+                            <input type="number" value="57" style="width: 50px; margin-top: 4px;" min="0">
+                        </td>
+                        <td>57</td>
+                        <td>EP24744US-BK</td>
+                        <td>EP24744US</td>
+                        <td>simple</td>
+                        <td>$109.00</td>
+                        <td>
+                            <span class="status-readonly status-enabled">Enabled</span>
+                        </td>
+                        <td>
+                            <select>
+                                <option value="regular" selected>Regular</option>
+                                <option value="vip">VIP</option>
+                                <option value="plus">Plus+</option>
+                            </select>
+                        </td>
+                        <td>
+                            <div class="points-price-group">
+                                <input type="number" value="200" placeholder="Points" min="0">
+                                <span>+</span>
+                                <input type="number" value="60.00" placeholder="Price" step="0.01" min="0">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rules-cell" onclick="showRulesModal(57, '1_per_customer', false, '2024-01-01T00:00', '2024-12-31T23:59', 100, 0)">
+                                <div class="rules-summary">
+                                    <div class="rules-item">
+                                        <span class="rules-item-label">限购:</span>
+                                        <span class="rules-item-value">1 per customer</span>
+                                    </div>
+                                    <div class="rules-item">
+                                        <span class="rules-item-label">限时:</span>
+                                        <span class="rules-item-value">关闭</span>
+                                    </div>
+                                    <div class="rules-item">
+                                        <span class="rules-item-label">库存:</span>
+                                        <span class="rules-item-value">100 (剩余: 100)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-danger btn-small" onclick="removeProduct(57)">Remove</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- 示例数据行 2 - 限时兑换 -->
+                    <tr>
+                        <td>
+                            <div class="sort-buttons">
+                                <button class="sort-btn sort-btn-up">↑</button>
+                                <button class="sort-btn sort-btn-down">↓</button>
+                            </div>
+                            <input type="number" value="58" style="width: 50px; margin-top: 4px;" min="0">
+                        </td>
+                        <td>58</td>
+                        <td>EP24745US</td>
+                        <td>EP24745US</td>
+                        <td>simple</td>
+                        <td>$99.00</td>
+                        <td>
+                            <span class="status-readonly status-enabled">Enabled</span>
+                        </td>
+                        <td>
+                            <select>
+                                <option value="regular" selected>Regular</option>
+                                <option value="vip">VIP</option>
+                                <option value="plus">Plus+</option>
+                            </select>
+                        </td>
+                        <td>
+                            <div class="points-price-group">
+                                <input type="number" value="300" placeholder="Points" min="0">
+                                <span>+</span>
+                                <input type="number" value="0.00" placeholder="Price" step="0.01" min="0">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rules-cell" onclick="showRulesModal(58, 'unlimited', true, '2024-01-01T00:00', '2024-12-31T23:59', 50, 15)">
+                                <div class="rules-summary">
+                                    <div class="rules-item">
+                                        <span class="rules-item-label">限购:</span>
+                                        <span class="rules-item-value">Unlimited</span>
+                                    </div>
+                                    <div class="rules-item">
+                                        <span class="rules-item-label">限时:</span>
+                                        <span class="rules-item-value">2024-01-01 至 2024-12-31</span>
+                                    </div>
+                                    <div class="rules-item">
+                                        <span class="rules-item-label">库存:</span>
+                                        <span class="rules-item-value">50 (剩余: 35)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-danger btn-small" onclick="removeProduct(58)">Remove</button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- 示例数据行 3 - 售罄商品 -->
+                    <tr style="opacity: 0.6; background: #f8f9fa;">
+                        <td>
+                            <div class="sort-buttons">
+                                <button class="sort-btn sort-btn-up">↑</button>
+                                <button class="sort-btn sort-btn-down">↓</button>
+                            </div>
+                            <input type="number" value="999999" style="width: 50px; margin-top: 4px;" min="0">
+                        </td>
+                        <td>59</td>
+                        <td>EP24746US</td>
+                        <td>EP24746US</td>
+                        <td>simple</td>
+                        <td>$89.00</td>
+                        <td>
+                            <span class="status-readonly status-out-of-stock">Out of Stock</span>
+                        </td>
+                        <td>
+                            <select>
+                                <option value="regular" selected>Regular</option>
+                                <option value="vip">VIP</option>
+                                <option value="plus">Plus+</option>
+                            </select>
+                        </td>
+                        <td>
+                            <div class="points-price-group">
+                                <input type="number" value="150" placeholder="Points" min="0">
+                                <span>+</span>
+                                <input type="number" value="45.00" placeholder="Price" step="0.01" min="0">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="rules-cell" onclick="showRulesModal(59, 'unlimited', false, '', '', 0, 100)">
+                                <div class="rules-summary">
+                                    <div class="rules-item">
+                                        <span class="rules-item-label">限购:</span>
+                                        <span class="rules-item-value">Unlimited</span>
+                                    </div>
+                                    <div class="rules-item">
+                                        <span class="rules-item-label">限时:</span>
+                                        <span class="rules-item-value">关闭</span>
+                                    </div>
+                                    <div class="rules-item">
+                                        <span class="rules-item-label">库存:</span>
+                                        <span class="rules-item-value" style="color: #e74c3c;">0 (剩余: 0)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-danger btn-small" onclick="removeProduct(59)">Remove</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 添加/编辑商品模态框 -->
+    <div class="modal" id="addModal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">添加新商品</div>
+            <div class="form-group">
+                <label>Item ID</label>
+                <input type="number" placeholder="自动生成或手动输入" min="0">
+            </div>
+            <div class="form-group">
+                <label>SKU</label>
+                <input type="text" placeholder="输入SKU">
+            </div>
+            <div class="form-group">
+                <label>Parent SKU</label>
+                <input type="text" placeholder="输入Parent SKU">
+            </div>
+            <div class="form-group">
+                <label>Type</label>
+                <select>
+                    <option value="simple">Simple</option>
+                    <option value="configurable">Configurable</option>
+                    <option value="bundle">Bundle</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Special Price</label>
+                <input type="number" placeholder="0.00" step="0.01" min="0">
+            </div>
+            <div class="form-group">
+                <label>Points Required</label>
+                <input type="number" placeholder="0" min="0">
+            </div>
+            <div class="form-group">
+                <label>Price Required</label>
+                <input type="number" placeholder="0.00" step="0.01" min="0">
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="saveProduct()">保存</button>
+                <button class="btn" onclick="closeModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rules编辑弹窗 -->
+    <div class="modal" id="rulesModal" onclick="closeRulesModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">编辑规则 - Item ID: <span id="rulesItemId"></span></div>
+            <div class="form-group">
+                <label>Purchase Limit（限购设置）</label>
+                <select id="rulesPurchaseLimit">
+                    <option value="unlimited">Unlimited</option>
+                    <option value="1_per_customer">1 per customer</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Time-Limited Exchange（限时兑换）</label>
+                <label class="switch">
+                    <input type="checkbox" id="rulesTimeLimited" onchange="toggleRulesTimeInputs(this)">
+                    <span class="slider"></span>
+                </label>
+                <div id="rulesTimeInputs" style="display: none; margin-top: 8px;">
+                    <label style="font-size: 12px; color: #7f8c8d; display: block; margin-bottom: 4px;">Start Time:</label>
+                    <input type="datetime-local" id="rulesStartTime" style="margin-bottom: 8px; width: 100%;">
+                    <label style="font-size: 12px; color: #7f8c8d; display: block; margin-bottom: 4px;">End Time:</label>
+                    <input type="datetime-local" id="rulesEndTime" style="width: 100%;">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Available Numbers（可用数量）</label>
+                <input type="number" id="rulesAvailableNumbers" placeholder="输入库存数量（留空或0表示无限制）" min="0">
+                <div id="rulesStockStats" style="font-size: 12px; color: #7f8c8d; margin-top: 4px;"></div>
+                <small style="color: #7f8c8d; font-size: 12px; display: block; margin-top: 4px;">留空或输入0表示无限制库存</small>
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="saveRules()">保存</button>
+                <button class="btn" onclick="closeRulesModal()">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentRulesItemId = null;
+        function toggleTimeInputs(checkbox) {
+            const row = checkbox.closest('tr');
+            const timeInputs = row.querySelector('.time-input');
+            if (checkbox.checked) {
+                timeInputs.style.display = 'flex';
+            } else {
+                timeInputs.style.display = 'none';
+            }
+        }
+
+        function updateStockStats(input) {
+            const row = input.closest('tr');
+            const statsDiv = row.querySelector('.available-numbers-stats');
+            const quantity = parseInt(input.value) || 0;
+            // 这里应该从后端获取已兑换数量，示例中使用固定值
+            const redeemed = 0; // 实际应该从后端获取
+            const remaining = Math.max(0, quantity - redeemed);
+            
+            if (statsDiv) {
+                statsDiv.textContent = `Redeemed: ${redeemed} / ${quantity} | Remaining: ${remaining}`;
+                if (remaining === 0 && quantity > 0) {
+                    statsDiv.style.color = '#e74c3c';
+                    input.style.borderColor = '#e74c3c';
+                } else {
+                    statsDiv.style.color = '#7f8c8d';
+                    input.style.borderColor = '#ddd';
+                }
+            }
+        }
+
+        function showAddModal() {
+            document.getElementById('addModal').classList.add('active');
+        }
+
+        function closeModal(event) {
+            if (!event || event.target.id === 'addModal' || event.target.classList.contains('btn') && event.target.textContent === '取消') {
+                document.getElementById('addModal').classList.remove('active');
+            }
+        }
+
+        function showRulesModal(itemId, purchaseLimit, timeLimited, startTime, endTime, availableNumbers, redeemed) {
+            currentRulesItemId = itemId;
+            document.getElementById('rulesItemId').textContent = itemId;
+            document.getElementById('rulesPurchaseLimit').value = purchaseLimit;
+            document.getElementById('rulesTimeLimited').checked = timeLimited;
+            document.getElementById('rulesStartTime').value = startTime;
+            document.getElementById('rulesEndTime').value = endTime;
+            document.getElementById('rulesAvailableNumbers').value = availableNumbers;
+            
+            // 显示/隐藏时间输入框
+            toggleRulesTimeInputs(document.getElementById('rulesTimeLimited'));
+            
+            // 更新库存统计
+            updateRulesStockStats();
+            
+            document.getElementById('rulesModal').classList.add('active');
+        }
+
+        function toggleRulesTimeInputs(checkbox) {
+            const timeInputs = document.getElementById('rulesTimeInputs');
+            if (checkbox.checked) {
+                timeInputs.style.display = 'block';
+            } else {
+                timeInputs.style.display = 'none';
+            }
+        }
+
+        function updateRulesStockStats() {
+            const quantity = parseInt(document.getElementById('rulesAvailableNumbers').value) || 0;
+            const statsDiv = document.getElementById('rulesStockStats');
+            // 这里应该从后端获取已兑换数量，示例中使用固定值
+            const redeemed = 0; // 实际应该从后端获取
+            const remaining = Math.max(0, quantity - redeemed);
+            
+            if (quantity > 0) {
+                statsDiv.textContent = `Total: ${quantity} | Redeemed: ${redeemed} | Remaining: ${remaining}`;
+                if (remaining === 0) {
+                    statsDiv.style.color = '#e74c3c';
+                } else {
+                    statsDiv.style.color = '#7f8c8d';
+                }
+            } else {
+                statsDiv.textContent = 'Unlimited';
+                statsDiv.style.color = '#7f8c8d';
+            }
+        }
+
+        function saveRules() {
+            const itemId = currentRulesItemId;
+            const purchaseLimit = document.getElementById('rulesPurchaseLimit').value;
+            const timeLimited = document.getElementById('rulesTimeLimited').checked;
+            const startTime = document.getElementById('rulesStartTime').value;
+            const endTime = document.getElementById('rulesEndTime').value;
+            const availableNumbers = parseInt(document.getElementById('rulesAvailableNumbers').value) || 0;
+            
+            // 更新表格中的Rules显示
+            updateRulesDisplay(itemId, purchaseLimit, timeLimited, startTime, endTime, availableNumbers);
+            
+            alert('规则已保存！');
+            closeRulesModal();
+        }
+
+        function updateRulesDisplay(itemId, purchaseLimit, timeLimited, startTime, endTime, availableNumbers) {
+            // 找到对应的行
+            const rows = document.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                const itemIdCell = row.querySelector('td:nth-child(2)');
+                if (itemIdCell && itemIdCell.textContent.trim() == itemId) {
+                    const rulesCell = row.querySelector('.rules-cell');
+                    if (rulesCell) {
+                        const purchaseLimitText = purchaseLimit === 'unlimited' ? 'Unlimited' : '1 per customer';
+                        const timeLimitedText = timeLimited ? 
+                            (startTime && endTime ? `${startTime.split('T')[0]} 至 ${endTime.split('T')[0]}` : '已启用') : 
+                            '关闭';
+                        const stockText = availableNumbers > 0 ? `${availableNumbers} (剩余: ${availableNumbers})` : '0 (剩余: 0)';
+                        
+                        rulesCell.innerHTML = `
+                            <div class="rules-summary">
+                                <div class="rules-item">
+                                    <span class="rules-item-label">限购:</span>
+                                    <span class="rules-item-value">${purchaseLimitText}</span>
+                                </div>
+                                <div class="rules-item">
+                                    <span class="rules-item-label">限时:</span>
+                                    <span class="rules-item-value">${timeLimitedText}</span>
+                                </div>
+                                <div class="rules-item">
+                                    <span class="rules-item-label">库存:</span>
+                                    <span class="rules-item-value" ${availableNumbers === 0 ? 'style="color: #e74c3c;"' : ''}>${stockText}</span>
+                                </div>
+                            </div>
+                        `;
+                        
+                        // 更新onclick事件
+                        rulesCell.setAttribute('onclick', `showRulesModal(${itemId}, '${purchaseLimit}', ${timeLimited}, '${startTime}', '${endTime}', ${availableNumbers}, 0)`);
+                    }
+                }
+            });
+        }
+
+        function closeRulesModal(event) {
+            if (!event || event.target.id === 'rulesModal' || (event.target.classList.contains('btn') && event.target.textContent === '取消')) {
+                document.getElementById('rulesModal').classList.remove('active');
+            }
+        }
+
+        // 监听库存数量变化
+        document.addEventListener('DOMContentLoaded', function() {
+            const availableNumbersInput = document.getElementById('rulesAvailableNumbers');
+            if (availableNumbersInput) {
+                availableNumbersInput.addEventListener('input', updateRulesStockStats);
+            }
+        });
+
+        function saveProduct() {
+            alert('商品已保存！');
+            closeModal();
+        }
+
+        function editProduct(id) {
+            alert('编辑商品 ID: ' + id);
+            showAddModal();
+        }
+
+        function removeProduct(id) {
+            if (confirm('确定要删除商品 ID: ' + id + ' 吗？')) {
+                alert('商品已删除！');
+            }
+        }
+    </script>
+</body>
+</html>
+
